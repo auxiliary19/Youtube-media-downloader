@@ -25,6 +25,13 @@ def find_ffmpeg():
                 return root
     return None
 
+def get_desktop_dir():
+    user_home = os.path.expanduser("~")
+    onedrive_desktop = os.path.join(user_home, "OneDrive", "Desktop")
+    if os.path.exists(onedrive_desktop):
+        return onedrive_desktop
+    return os.path.join(user_home, "Desktop")
+
 def main():
     print("========================================")
     print("     YOUTUBE DOWNLOADER (AUTO-FFMPEG)   ")
@@ -42,8 +49,7 @@ def main():
         print("[WARNING] URL tidak boleh kosong!")
         return
     
-    # Hasil download otomatis disimpan di folder 'YouTubeDownloads' langsung di Desktop
-    desktop = os.path.join(os.path.expanduser("~"), "Desktop")
+    desktop = get_desktop_dir()
     output_dir = os.path.join(desktop, "YouTubeDownloads")
     os.makedirs(output_dir, exist_ok=True)
     
