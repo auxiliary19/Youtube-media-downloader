@@ -18,21 +18,30 @@ def progress_hook(d):
     elif d['status'] == 'finished':
         print("\nDownload complete! Converting/Processing...")
 
-def download_video(url, output_dir="downloads"):
+def get_output_dir():
+    # Simpan di folder 'YouTubeDownloads' langsung di Desktop pengguna agar mudah ditemukan
+    desktop = os.path.join(os.path.expanduser("~"), "Desktop")
+    output_dir = os.path.join(desktop, "YouTubeDownloads")
+    return output_dir
+
+def download_video(url):
+    output_dir = get_output_dir()
     os.makedirs(output_dir, exist_ok=True)
     ydl_opts = {
         'outtmpl': os.path.join(output_dir, '%(title)s.%(ext)s'),
         'progress_hooks': [progress_hook],
     }
     print(f"\n[INFO] Starting video download from: {url}")
+    print(f"[INFO] Saving to: {output_dir}")
     try:
         with YoutubeDL(ydl_opts) as ydl:
             ydl.download([url])
-        print(f"[SUCCESS] Video saved in '{output_dir}/' folder.")
+        print(f"\n[SUCCESS] Video saved in '{output_dir}' folder.")
     except Exception as e:
         print(f"\n[ERROR] Failed to download video: {e}")
 
-def download_audio(url, output_dir="downloads"):
+def download_audio(url):
+    output_dir = get_output_dir()
     os.makedirs(output_dir, exist_ok=True)
     ydl_opts = {
         'format': 'bestaudio/best',
@@ -45,10 +54,11 @@ def download_audio(url, output_dir="downloads"):
         'progress_hooks': [progress_hook],
     }
     print(f"\n[INFO] Starting audio (MP3) extraction from: {url}")
+    print(f"[INFO] Saving to: {output_dir}")
     try:
         with YoutubeDL(ydl_opts) as ydl:
             ydl.download([url])
-        print(f"[SUCCESS] Audio MP3 saved in '{output_dir}/' folder.")
+        print(f"\n[SUCCESS] Audio MP3 saved in '{output_dir}' folder.")
     except Exception as e:
         print(f"\n[ERROR] Failed to extract audio: {e}")
 
