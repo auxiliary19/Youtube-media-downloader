@@ -7,9 +7,24 @@ A lightweight and robust command-line YouTube media downloader written in Python
 - **Download Audio Only (MP3)**: Extract and convert YouTube links directly into high-quality MP3 audio files (192kbps).
 - **Clean CLI**: Simple, interactive menu interface.
 
-## Prerequisites
+## Prerequisites & Dependencies
 - Python 3.8+
 - `yt-dlp` library
+- **FFmpeg** (Required by `yt-dlp` to merge high-quality video/audio streams and convert audio formats).
+
+### Installing FFmpeg:
+- **Windows** (via winget):
+  ```powershell
+  winget install Gyan.FFmpeg
+  ```
+- **macOS** (via Homebrew):
+  ```bash
+  brew install ffmpeg
+  ```
+- **Linux** (Ubuntu/Debian):
+  ```bash
+  sudo apt install ffmpeg
+  ```
 
 ## Installation & Setup
 
