@@ -1,30 +1,17 @@
 # YouTube Media Downloader CLI 🚀
 
-A lightweight and robust command-line YouTube media downloader written in Python, powered by `yt-dlp`.
+A lightweight and robust command-line YouTube media downloader written in Python, powered by `yt-dlp` and `FFmpeg`. It automatically saves downloaded media directly into a dedicated **`YouTubeDownloads`** folder on your **Desktop**.
 
 ## Features
-- **Download Video**: Download highest quality YouTube videos with interactive progress indicator.
-- **Download Audio Only (MP3)**: Extract and convert YouTube links directly into high-quality MP3 audio files (192kbps).
-- **Clean CLI**: Simple, interactive menu interface.
+- **Best Quality Video & Audio**: Automatically merges highest quality streams using FFmpeg.
+- **Auto FFmpeg Detection**: Automatically locates FFmpeg on your Windows system (via winget or PATH).
+- **Anti-Playlist Protection**: Automatically prevents accidental playlist downloads (`noplaylist=True`).
+- **Convenient Output**: Saved directly to `Desktop/YouTubeDownloads`.
 
-## Prerequisites & Dependencies
+## Prerequisites
 - Python 3.8+
 - `yt-dlp` library
-- **FFmpeg** (Required by `yt-dlp` to merge high-quality video/audio streams and convert audio formats).
-
-### Installing FFmpeg:
-- **Windows** (via winget):
-  ```powershell
-  winget install Gyan.FFmpeg
-  ```
-- **macOS** (via Homebrew):
-  ```bash
-  brew install ffmpeg
-  ```
-- **Linux** (Ubuntu/Debian):
-  ```bash
-  sudo apt install ffmpeg
-  ```
+- `FFmpeg` (installed on system / winget)
 
 ## Installation & Setup
 
@@ -41,12 +28,8 @@ Run the script from your terminal:
 python downloader.py
 ```
 
-Select your desired option from the menu:
-1. Download full video in best quality.
-2. Extract and download audio as MP3.
-3. Exit.
-
-Files will be saved automatically into a `downloads/` directory.
+Paste your YouTube video URL when prompted. The downloaded file will be saved automatically in:
+`C:\Users\<YourUsername>\Desktop\YouTubeDownloads\`
 
 ## License
 MIT License
